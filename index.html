@@ -1004,6 +1004,14 @@ body.is-locked {
     color: var(--text-muted);
 }
 
+.gate-works {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-strong);
+    transition: color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.gate-works:hover { color: var(--accent-hover); border-color: var(--accent); }
+
 .gate-card.is-shaking {
     animation: gate-shake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
 }
@@ -1053,7 +1061,7 @@ body.is-locked {
             <button class="gate-btn" id="gateBtn" type="submit">进入简历</button>
             <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
         </form>
-        <p class="gate-foot">TEARS710.GITHUB.IO</p>
+        <p class="gate-foot">TEARS710.GITHUB.IO &middot; <a class="gate-works" href="works.html">AI 作品公开页 &rarr;</a></p>
     </div>
 </div>
 <noscript>

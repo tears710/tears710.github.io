@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>近期作品 · 提示词 · 制作过程 — @saibobmw</title>
+<meta name="description" content="@saibobmw 抖音 AI 视频产线 2026 年 12 月作品档案：成片预览、提示词原文与制作过程复盘。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet"></noscript>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+    --bg: #FDFBF7;
+    --bg-card: #F6F3ED;
+    --bg-elevated: #FFFFFF;
+    --text: #1A1816;
+    --text-secondary: #595550;
+    --text-muted: #908A82;
+    --accent: #8B7355;
+    --accent-hover: #6F5C44;
+    --accent-light: #C4B5A0;
+    --accent-subtle: #EDE8E0;
+    --border: rgba(139, 115, 85, 0.10);
+    --border-strong: rgba(139, 115, 85, 0.18);
+    --shadow-ambient: 0 1px 3px rgba(28, 24, 20, 0.02), 0 8px 32px rgba(28, 24, 20, 0.04);
+    --shadow-hover: 0 2px 6px rgba(28, 24, 20, 0.03), 0 16px 48px rgba(28, 24, 20, 0.06);
+    --ease-out: cubic-bezier(0.32, 0.72, 0, 1);
+    --font-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif;
+    --font-sans: 'DM Sans', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --font-mono: 'SF Mono', ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace;
+    --radius-md: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+    --radius-full: 9999px;
+}
+html { scroll-behavior: smooth; }
+body {
+    font-family: var(--font-sans);
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+}
+.grain {
+    position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+    opacity: 0.025; mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.page { max-width: 920px; margin: 0 auto; padding: 0 clamp(1.25rem, 4vw, 2.5rem); }
+a { color: var(--accent); }
+
+.topbar {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 0; font-size: 0.8125rem;
+}
+.topbar a { text-decoration: none; color: var(--text-muted); transition: color 0.3s var(--ease-out); }
+.topbar a:hover { color: var(--accent-hover); }
+.topbar .brand { font-weight: 600; color: var(--text-secondary); letter-spacing: 0.02em; }
+
+.eyebrow {
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem;
+}
+.eyebrow::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: 0.6; }
+
+.hero { padding: clamp(2.5rem, 7vw, 4.5rem) 0 clamp(2rem, 5vw, 3rem); }
+.hero-title {
+    font-family: var(--font-serif); font-weight: 400;
+    font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.12; letter-spacing: -0.01em;
+}
+.hero-sub { margin-top: 1rem; color: var(--text-secondary); font-size: clamp(0.95rem, 2.2vw, 1.0625rem); max-width: 640px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.4rem; margin-top: 1.6rem; font-size: 0.8125rem; color: var(--text-muted); }
+.hero-meta b { color: var(--text-secondary); font-weight: 600; }
+
+.section { padding: clamp(2.2rem, 6vw, 3.5rem) 0; }
+.section + .section { border-top: 1px solid var(--border); }
+.section-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.5rem, 3.5vw, 1.9rem); line-height: 1.25; margin-bottom: 0.5rem; }
+.section-sub { color: var(--text-secondary); font-size: 0.9375rem; max-width: 640px; }
+
+.routes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 0.9rem; margin-top: 1.6rem; }
+.route {
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 1.1rem 1.2rem; box-shadow: var(--shadow-ambient);
+}
+.route h3 { font-size: 0.9rem; font-weight: 600; margin-bottom: 0.35rem; }
+.route p { font-size: 0.8125rem; color: var(--text-secondary); line-height: 1.6; }
+.route .tag { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--accent); letter-spacing: 0.04em; }
+
+.work { padding: clamp(2.2rem, 6vw, 3.2rem) 0; }
+.work + .work { border-top: 1px solid var(--border); }
+.work-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.9rem; }
+.chip {
+    display: inline-flex; align-items: center; padding: 0.22rem 0.7rem; border-radius: var(--radius-full);
+    font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.05em;
+    background: var(--accent-subtle); color: var(--accent-hover); border: 1px solid var(--border);
+}
+.chip.date { font-family: var(--font-mono); background: transparent; color: var(--text-muted); }
+.chip.live { background: #E8EFE3; color: #4C6B3C; border-color: rgba(76, 107, 60, 0.18); }
+.chip.draft { background: #F3EAD9; color: #8A6D2F; border-color: rgba(138, 109, 47, 0.18); }
+.chip.wip { background: #ECE7E0; color: #6E675E; border-color: var(--border-strong); }
+.work-title { font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.2; margin-bottom: 0.6rem; }
+.work-lead { color: var(--text-secondary); font-size: 0.9375rem; max-width: 700px; }
+.specs { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; margin: 0.9rem 0 1.2rem; font-size: 0.75rem; color: var(--text-muted); font-family: var(--font-mono); }
+
+.media { margin: 1.2rem 0; }
+.media video, .media img.hero-img {
+    display: block; width: 100%; border-radius: var(--radius-lg);
+    border: 1px solid var(--border); box-shadow: var(--shadow-ambient); background: #111;
+}
+.media.vertical { display: flex; justify-content: center; }
+.media.vertical video { width: auto; max-width: 100%; max-height: 540px; aspect-ratio: 9 / 16; }
+.media-caption { margin-top: 0.55rem; font-size: 0.75rem; color: var(--text-muted); text-align: center; }
+.strip { display: flex; gap: 0.7rem; overflow-x: auto; padding: 0.3rem 0.1rem 0.8rem; scroll-snap-type: x mandatory; }
+.strip img { height: 300px; width: auto; border-radius: var(--radius-md); border: 1px solid var(--border); scroll-snap-align: start; box-shadow: var(--shadow-ambient); }
+
+.block-label {
+    font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--accent); margin: 1.4rem 0 0.6rem;
+}
+details.prompt {
+    background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius-md);
+    margin: 0.6rem 0; overflow: hidden;
+}
+details.prompt summary {
+    cursor: pointer; padding: 0.8rem 1.1rem; font-size: 0.8125rem; font-weight: 500;
+    color: var(--text-secondary); list-style: none; display: flex; align-items: center; gap: 0.6rem;
+    transition: background 0.3s var(--ease-out);
+}
+details.prompt summary::-webkit-details-marker { display: none; }
+details.prompt summary::before { content: '+'; font-family: var(--font-mono); color: var(--accent); font-size: 0.9rem; }
+details.prompt[open] summary::before { content: '−'; }
+details.prompt summary:hover { background: var(--bg-card); }
+details.prompt .prompt-body { padding: 0 1.1rem 1rem; }
+details.prompt pre {
+    font-family: var(--font-mono); font-size: 0.75rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word;
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 0.7rem;
+    padding: 0.9rem 1rem; color: var(--text-secondary); margin-top: 0.4rem;
+}
+.prompt-note { font-size: 0.75rem; color: var(--text-muted); margin-top: 0.5rem; }
+
+ol.process { margin: 0.4rem 0 0 1.2rem; font-size: 0.875rem; color: var(--text-secondary); }
+ol.process li { margin-bottom: 0.4rem; }
+ol.process li::marker { color: var(--accent); font-weight: 600; }
+ul.pitfalls { margin: 0.4rem 0 0 1.2rem; font-size: 0.8125rem; color: var(--text-secondary); }
+ul.pitfalls li { margin-bottom: 0.35rem; }
+ul.pitfalls li::marker { color: var(--accent-light); }
+.note {
+    margin-top: 1rem; padding: 0.75rem 1rem; border-left: 2px solid var(--accent-light);
+    background: var(--bg-card); border-radius: 0 0.7rem 0.7rem 0;
+    font-size: 0.8125rem; color: var(--text-secondary);
+}
+.note b { color: var(--text); }
+
+.exp-table { width: 100%; border-collapse: collapse; margin-top: 0.6rem; font-size: 0.8125rem; }
+.exp-table th, .exp-table td { text-align: left; padding: 0.55rem 0.8rem; border-bottom: 1px solid var(--border); vertical-align: top; }
+.exp-table th { color: var(--text-muted); font-weight: 500; font-size: 0.75rem; letter-spacing: 0.04em; }
+.exp-table td { color: var(--text-secondary); }
+
+.footer {
+    border-top: 1px solid var(--border); padding: 2.2rem 0 3rem;
+    font-size: 0.8125rem; color: var(--text-muted);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.8rem;
+}
+.footer a { text-decoration: none; }
+
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out); }
+.reveal.is-visible { opacity: 1; transform: translateY(0); }
+@media (prefers-reduced-motion: reduce) {
+    .reveal { opacity: 1; transform: none; transition: none; }
+    html { scroll-behavior: auto; }
+}
+@media (max-width: 640px) {
+    .media.vertical video { max-height: 440px; }
+    .strip img { height: 240px; }
+}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<div class="page">
+
+<div class="topbar">
+    <a href="index.html">&larr; 返回首页</a>
+    <span class="brand">@saibobmw</span>
+</div>
+
+<header class="hero">
+    <p class="eyebrow">AI Video Pipeline &middot; 2026.12</p>
+    <h1 class="hero-title">近期作品、提示词<br>与制作过程</h1>
+    <p class="hero-sub">抖音账号 @saibobmw 的 AI 视频产线档案。2026 年 12 月 24 日至 30 日，10 个作品与实验：城市点亮卡点、颜料变身复刻、coding2video 引擎实测、事实核查解说，以及一次「报告改口、Agent 也改口」的提示词实验。每条附成片预览、提示词原文与工艺复盘。</p>
+    <div class="hero-meta">
+        <span><b>10</b> 作品 / 实验</span>
+        <span><b>7</b> 条成片预览</span>
+        <span><b>6</b> 天密集迭代</span>
+        <span>全部画面为 AI 生成或代码渲染</span>
+    </div>
+</header>
+
+<section class="section reveal">
+    <p class="eyebrow">Pipeline</p>
+    <h2 class="section-title">产线怎么跑</h2>
+    <p class="section-sub">单 Agent 编排 + 命令行工具链。三条视频生成路线按题材选用，共享同一套事实核查、配音、字幕与发布门禁。</p>
+    <div class="routes">
+        <div class="route">
+            <span class="tag">ROUTE A &middot; coding2video</span>
+            <h3>代码建模 &rarr; 逐帧渲染</h3>
+            <p>手写场景代码或导入 GLB，Sculta / Blender 逐帧渲染 PNG 序列，ffmpeg 合成。适合产品拆解、场景组装动画，全程可复现、零生成额度。</p>
+        </div>
+        <div class="route">
+            <span class="tag">ROUTE B &middot; 参考生视频</span>
+            <h3>立绘锚定 &rarr; HappyWan</h3>
+            <p>qwen-image 生成干净立绘或地标底图，HappyWan 图生视频 / 参考生视频。关键经验：参考视频会带入角色性别与脸部语法，换角色必须去掉参考视频、只用立绘锚定。</p>
+        </div>
+        <div class="route">
+            <span class="tag">ROUTE C &middot; 解说流水线</span>
+            <h3>取证 &rarr; 脚本 &rarr; 拍表 &rarr; 渲染</h3>
+            <p>一手信源逐条核到原文，脚本按拍表标注口播 / 动画 / 音效，TTS 分段合成驱动 timeline.json，Remotion 或纯 ffmpeg 渲染，抽帧 QC 多轮迭代。</p>
+        </div>
+    </div>
+    <div class="note">共享工艺：百炼 TTS 分段 + timeline.json 驱动全片；PIL 预渲染 RGBA 逐帧字幕（绕开无 libass 的 ffmpeg）；济南 3D 同款双封面语法（竖 3:4 / 横 4:3，标题每行 &le;3 字）；发布一律先草稿、机器校验门禁、真人确认后才公开。</div>
+</section>
+
+<!-- ============ 01 jinan-lightup ============ -->
+<article class="work reveal" id="jinan-lightup">
+    <div class="work-head">
+        <span class="chip date">2026-12-30</span>
+        <span class="chip">AI 视觉 &middot; 城市点亮</span>
+        <span class="chip live">已发布 &middot; 公开审核中</span>
+    </div>
+    <h2 class="work-title">用光，点亮一座济南城</h2>
+    <p class="work-lead">8 个济南地标逐层点亮 + 闪白转场，接「2027 济南」新年落版。参考抖音「阿远📸」点亮淮北城的剪辑语法，像素级读尺拆解后复刻为全 AI 定制画面：不是搬运原片，底图与动态全部重新生成。</p>
+    <div class="specs">
+        <span>16.7s</span><span>1920&times;1080 @60fps</span><span>横版 16:9</span><span>剪映 7 视频轨 &middot; 56 段帧锁定</span>
+    </div>
+    <div class="media">
+        <video controls preload="metadata" poster="assets/works/jinan-lightup-poster.jpg" src="assets/works/jinan-lightup.mp4"></video>
+        <p class="media-caption">成片预览 &middot; 济南西站 / 泉城广场 / 趵突泉 / 超然楼 / 解放阁 / 洪家楼教堂 / CBD 五指山 / 全城晚霞</p>
+    </div>
+
+    <p class="block-label">提示词</p>
+    <details class="prompt">
+        <summary>底图风格口径（qwen-image-3.0，8 张 2560&times;1440）</summary>
+        <div class="prompt-body">
+            <pre>8 张 2560×1440 无水印底图，用真实地标结构参考图经 qwen-image-3.0 定向生成，统一「蓝紫粉橙晚霞天空 + 暖香槟金灯光（非荧光非冷蓝 LED）+ 前景水面灯光倒影」三件套。</pre>
+            <p class="prompt-note">逐镜底图提示词未逐条留档；结构参考用 12 张实景照片（仅作定向参考，不入片）。趵突泉首版误画 4 股水，经两次定向编辑修正为真三股水。</p>
+        </div>
+    </details>
+    <details class="prompt">
+        <summary>HappyWan 图生视频 &middot; 常亮底片模板（逐镜共用）</summary>
+        <div class="prompt-body">
+            <pre>严格保持输入图片的建筑外观、构图、透视、灯光布局与蓝紫粉橙晚霞天空不变。整段视频从第0帧到最后一帧始终保持所有灯光全亮、晚霞色彩饱满恒定，不要出现任何由暗变亮的渐变过程，不要开关灯，不要闪烁变暗，不要淡入淡出，不要字幕水印。
+镜头运动：非常缓慢平稳地向左横移约2%画幅并伴随极轻微的推进视差（稳定器质感，不晃动、不旋转）。
+环境真实动态：前景水面持续泛起自然细波，水中的金色灯光倒影随水波轻轻摇曳闪烁；远处道路有细小的车流灯光缓慢划过，若有船只则缓慢行驶，天际晚霞云层极缓慢流动。电影级写实摄影质感，建筑边缘清晰锐利，灯光温暖稳定不抖动。</pre>
+            <p class="prompt-note">参数：--model happywan --duration 3 --resolution 1080P --ratio 16:9 --watermark false。产出 24fps / 73 帧 / 3.04s，全程亮度波动 &lt;1%。</p>
+        </div>
+    </details>
+    <details class="prompt">
+        <summary>路线 B 备选 &middot; 「GPT/Codex 一把出」完整提示词（横版）</summary>
+        <div class="prompt-body">
+            <pre>以【济南】为主题，制作一段 Cedar Shed 风格的城市点亮卡点视频。总时长约15秒，横版 16:9，1920×1080，60fps。
+
+自行生成并挑选8个济南最具代表性的地标与人文景观（建议依次为：1 济南西站与省文化艺术中心穹顶塔群、2 泉城广场泉标、3 趵突泉三股水与柳岸亭台、4 大明湖超然楼六重檐、5 解放阁金顶城楼、6 洪家楼天主教堂双塔玫瑰窗、7 济南 CBD 五指山摩天楼群天际线、8 大明湖或千佛山俯瞰全城夜景作为全城收尾），独立生成高品质写实摄影画面。电影级构图与光影，色彩自然高级，细节真实，避免过于琐碎重复的纹理和明显AI感。地标建筑外观必须准确可辨认，不要画成泛用现代玻璃楼或虚构古建筑。
+
+搭配节奏清晰、富有氛围感的原创电子音乐（约 BPM 140，鼓点清楚有力）。每个镜头从压暗的低饱和 dusk 灰调画面开始（保留黄昏灰绿/青灰环境光，建筑轮廓与云层清晰可见，不是死黑）。随着音乐鼓点，让场景中的不同物体按「招牌字或顶部标志 → 主建筑特征轮廓或天窗组 → 横向灯带或长廊 → 幕墙窗格 → 水面或地面灯光倒影 → 整幅天空与全场景」的语义顺序依次精准点亮；局部层内的小构件也要分组、逐字或沿水平方向蔓延点亮，倒影要略早于整幅天空点亮，不要整层只做简单线性淡入。每次点亮伴随短暂而明亮的暖白过曝闪光（约0.1秒冲到峰值）、柔和光晕辉光及随后约0.2秒的自然亮度衰减回稳，最终整个场景的天空与建筑一起恢复成蓝紫粉橙晚霞与高暖黄灯火的浓郁彩色。硬切镜头必须卡在音乐强拍上，普通镜头全景点亮后到切走只停留约0.3–0.4秒，干脆利落。
+
+每个镜头加入自然的缓慢推进、拉远或横移及空间视差，水面波纹与灯光倒影、车辆灯光、船只或行人等具有真实连续动态，避免静态图片轮播。所有局部点亮层与底层画面机位、透视和运动严格同步，不能出现重影或错位。
+
+第8个收尾镜头（全城夜景）的整幅天空与全城灯光点亮后，额外保持约0.8秒全亮晚霞画面作为结尾高潮，让观众看清整座城亮起来的样子再结束，不要黑场淡出。
+
+整体视觉高级、克制、浪漫，具有电影感。直接完成所有素材生成、动画制作、音乐卡点及渲染，交付完整MP4视频。</pre>
+            <p class="prompt-note">实际采用路线 A1：AI 只生 8 段常亮底片，点亮节奏全部交给剪映外层分层控制（见下）。</p>
+        </div>
+    </details>
+
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>拆解参考片：像素读尺 + 作者评论区交叉确认，还原「灭灯 dusk &rarr; 语义逐层点亮 &rarr; 过冲闪光 &rarr; 晚霞全亮」的剪辑语法。</li>
+        <li>qwen-image-3.0 定向生成 8 张地标底图，亮部缺陷用图像编辑重生成修正。</li>
+        <li>HappyWan 图生 8 段<b>全程常亮</b>动态底片（水波 / 车流 / 云层微动）。</li>
+        <li>ffmpeg 调色出 dusk 压暗主轨；预烘焙 6 条语义亮灯层（标志 / 檐口灯带 / 幕墙窗格 / 长廊街道 / 倒影 / 全景晚霞）。</li>
+        <li>编译剪映草稿：每镜 1 主轨 + 6 层，共 56 段 + 1 音轨，48 条 Lighten 混合；层条右对齐镜尾、左裁阶梯入点，源入点同步帧锁定，核验零误差。</li>
+        <li>层内预烘焙过冲包络：约 0.045s 冲到峰值（超调 +16%）&rarr; 0.2s 衰减回稳；站名四字逐字、三股泉错峰、六重檐自上而下。</li>
+        <li>v6 加语义多色（泉标蓝 / 柳绿 / 站名红金 / 车流红白 / 塔冠冷白）+ 半分辨率逐帧灯光蒙版根治漂移遮挡。</li>
+        <li>v7 按反馈换「2027 济南」落版、每镜加地标字幕、0.5s 闪白转场，定稿发布。</li>
+    </ol>
+    <ul class="pitfalls">
+        <li>底片必须全程常亮——否则 +0.55s 入点的亮灯层取到的是半暗帧，各层亮度跟时间点错位。「何时点亮」由外层控制，不让底片自己变亮。</li>
+        <li>--watermark false 必须显式；Token Plan 席位 403 时改走普通 API Key。</li>
+        <li>发布自动化多次被封面编辑弹窗拦截，最终浏览器接管新鲜上传成功；封面要走「上传封面」直传 input，每作品限改 5 次。</li>
+    </ul>
+    <div class="note"><b>版权备忘：</b>BGM 为 Cedar Shed 参考原声，未获商用授权（知情接受风险，可能被平台静音）；若被检测将换授权曲目。画面为 AI 定制生成，已设「内容由 AI 生成」自主声明。</div>
+</article>
+
+<!-- ============ 02 claude-umber-finch ============ -->
+<article class="work reveal" id="claude-umber-finch">
+    <div class="work-head">
+        <span class="chip date">2026-12-29</span>
+        <span class="chip">图文卡 &middot; 热点快评</span>
+        <span class="chip draft">草稿箱</span>
+    </div>
+    <h2 class="work-title">Claude 桌面版「偷偷查你电脑」？</h2>
+    <p class="work-lead">隐藏检测模块 Umber Finch 被研究人员扒出，Anthropic 回应「反滥用测试，已关闭」。6 张 3:4 图文卡：扒出了什么 / 官方回应 / 别被带偏 / 争议在哪 + 投票收尾。轻内容路线——不生图、不剪片，事实核对后直接渲染卡片。</p>
+    <div class="specs">
+        <span>6 图</span><span>1080&times;1440 (3:4)</span><span>HTML/CSS + 无头 Chrome 渲染</span>
+    </div>
+    <div class="media">
+        <div class="strip">
+            <img src="assets/works/claude-umber-finch-cover.png" alt="封面：Claude 桌面版偷偷查你电脑？" loading="lazy">
+            <img src="assets/works/umber-finch-cards/01.png" alt="卡1：扒出了什么" loading="lazy">
+            <img src="assets/works/umber-finch-cards/02.png" alt="卡2：官方回应" loading="lazy">
+            <img src="assets/works/umber-finch-cards/03.png" alt="卡3：别被带偏" loading="lazy">
+            <img src="assets/works/umber-finch-cards/04.png" alt="卡4：争议在哪" loading="lazy">
+            <img src="assets/works/umber-finch-cards/05.png" alt="卡5：投票收尾" loading="lazy">
+        </div>
+        <p class="media-caption">左右滑动查看全套卡片</p>
+    </div>
+    <p class="block-label">提示词</p>
+    <div class="note">无 AI 生图提示词——卡片由脚本读 content.json 结构化文案，用 HTML/CSS 排版后无头 Chrome 渲染（米纸底 + 红色 chip，品牌色读统一配置）。防带偏澄清写进卡 3：「153 次查询、136 个字段」是离线测试数字，真实交互只要求 26 项检查；没发现读聊天记录，命令行版没有同类模块。</div>
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>AIHOT 热榜选题 &rarr; 一手信源核对（IT之家 12-28 原文 + Anthropic 工程师 X 回帖 + 技术拆解）。</li>
+        <li>content.json 结构化：封面双行标题 + 4 张 points 卡（各带来源行）+ 投票收尾卡。</li>
+        <li>渲染 6 图 &rarr; 图文草稿发布 &rarr; 草稿列表回读核验。</li>
+    </ol>
+    <ul class="pitfalls">
+        <li>发布 job 报 verifying_draft 失败实为成功（页面横幅 bug），草稿以回读为准。</li>
+    </ul>
+</article>
+
+<!-- ============ 03 paint-mf-vert ============ -->
+<article class="work reveal" id="paint-mf-vert">
+    <div class="work-head">
+        <span class="chip date">2026-12-27</span>
+        <span class="chip">AI 视觉 &middot; 变身对比</span>
+        <span class="chip live">已公开</span>
+    </div>
+    <h2 class="work-title">颜料逐层画出男女双版</h2>
+    <p class="work-lead">男女双版上下同屏对比，最后一秒飞溅变身。画面来自下一条 paint-suit 的同一套提示词工艺（女版生成提示词未留档），这条的重点是<b>原创声音设计</b>：不用热门版权曲，自己合成 phonk 底 + 分层音效，逐拍卡点。</p>
+    <div class="specs">
+        <span>20.03s</span><span>1080&times;1920 @30fps</span><span>竖版上下拼</span><span>EBU R128 -14 LUFS / -1 dBTP</span>
+    </div>
+    <div class="media vertical">
+        <video controls preload="metadata" poster="assets/works/paint-mf-vert-poster.jpg" src="assets/works/paint-mf-vert.mp4"></video>
+    </div>
+    <p class="block-label">声音设计参数</p>
+    <details class="prompt">
+        <summary>原创 drift phonk + 分层 SFX 配方</summary>
+        <div class="prompt-body">
+            <pre>底乐：原创合成 drift phonk 风 ~160BPM（牛铃 + 失真 808，drop 前置 15s）。
+SFX（scipy 分层合成）：湿颜料 splat（带通噪声 + 滴落 ping + 湿 slap）、布料 whoosh（时变带通扫频 + 织物 flutter）、湿笔刷、foley tick、riser、cinematic impact（sub 下坠 + transient + 金属 hit）、shimmer bloom（granular bell 簇）+ hold bed。
+混音：Schroeder 立体声 reverb send 0.28、声像分布、侧链 duck（SFX 压 BGM 最多 -6dB）、tanh glue。
+母带：ffmpeg loudnorm 两遍 → -14 LUFS / -1 dBTP / LRA 11，48kHz AAC 192k。
+卡点：0.0 splat；1/2/3.5/5 布料；6.4 tick + 6.5 衬衫；8 外套；10/12 湿笔刷；13–15 riser；15.0 impact 卡男版揭晓、16.3 shimmer 卡女版揭晓；16.6–20 hold bed + fade。</pre>
+        </div>
+    </details>
+    <ul class="pitfalls">
+        <li>合成脚本默认 --max-height 1080 会把竖版压成 608&times;1080，竖版必须显式 --max-height 1920。</li>
+        <li>封面模板改保比例裁切（ImageOps.fit），弃拉伸。</li>
+    </ul>
+</article>
+
+<!-- ============ 04 paint-suit ============ -->
+<article class="work reveal" id="paint-suit">
+    <div class="work-head">
+        <span class="chip date">2026-12-27</span>
+        <span class="chip">AI 视觉 &middot; 参考复刻</span>
+        <span class="chip wip">对比片 &middot; 未单独发布</span>
+    </div>
+    <h2 class="work-title">颜料逐层西装男（原版复刻）</h2>
+    <p class="work-lead">复刻抖音「AI那些事」的颜料逐层画角色：纯黑背景，灰色颜料从皮鞋开始逐件「穿上」西装，最后白红黑飞溅揭晓痞帅定格。复刻为原创生成画面，非搬运原片。核心教训：<b>参考视频会污染角色性别与脸</b>——v1 带参考视频生成出了女脸，v2 去掉参考、只用立绘锚定才修好。</p>
+    <div class="specs">
+        <span>20.04s</span><span>1920&times;1080 @30fps</span><span>另有竖版 / 左右对比 / 男女上下拼</span>
+    </div>
+    <div class="media">
+        <video controls preload="metadata" poster="assets/works/paint-suit-poster.jpg" src="assets/works/paint-suit.mp4"></video>
+    </div>
+    <p class="block-label">提示词</p>
+    <details class="prompt">
+        <summary>立绘锚定图（qwen-image-3.0，3:4，无字）</summary>
+        <div class="prompt-body">
+            <pre>纯黑背景时尚大片全身立绘：一名年轻中国男性，西装痞帅风格。深色修身西装外套、白衬衫领口微敞、领带松散微扯、西装长裤、黑色皮鞋；利落微卷碎发背头，剑眉星目、轮廓分明，眼神慵懒自信、嘴角微扬带一点痞笑，颈间一条细银链点缀。单手插兜、另一臂自然下垂的站姿，从头到脚完整入镜。电影级柔光打在主体上、背景压黑、浅景深、暗调低饱和偏冷的时尚大片质感。全身比例准确、手指清晰完整。画面不含任何文字。</pre>
+            <pre>负向：文字, 水印, logo, 畸形手指, 多余肢体, 模糊, 低质量, 裁切掉脚或头, 女相, 浓妆</pre>
+        </div>
+    </details>
+    <details class="prompt" open>
+        <summary>HappyWan v2 定稿提示词（去参考视频，只用立绘锚定）</summary>
+        <div class="prompt-body">
+            <pre>Image1 是男性角色完成态参考（西装痞帅年轻男子）。一镜到底：纯黑背景，镜头从黑色皮鞋起幅匀速向上摇。衣物被灰色颜料逐件逐渐穿上：先颜料飞溅凝聚成皮鞋并穿好；接着深灰西裤沿腿向上提拉、穿好；再白衬衫披上扣合、松散领带垂落、细银链戴上；最后深灰西装外套滑上手臂与肩、穿好整理，每件的穿上过程清晰连续。颈脸覆灰色颜料笔触、光头，但脸部始终是同一张男性脸（剑眉、分明下颌线、喉结、自然唇色，不要女相不要红唇）；颜料蔓延后凝成银白背头，再一道白红黑颜料竖向飞溅扫过，发型丝滑过渡为 Image1 的微卷碎发背头、嘴角痞笑，脸部身份全程不变、只有发型与颜料消退，单手插兜定格亮相。电影级柔光、暗调低饱和、无切镜。</pre>
+            <p class="prompt-note">参数：--image male-suit.png --duration 20 --resolution 1080P --ratio 16:9 --watermark false --timeout 1500。竖版同提示词改 --ratio 9:16。</p>
+        </div>
+    </details>
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>拆解原片逐拍节奏（颜料覆盖 &rarr; 逐件穿衣 &rarr; 飞溅揭晓）。</li>
+        <li>qwen-image 生成干净无字立绘作锚定（弃用带字对比帧）。</li>
+        <li>v1 带 --ref-video 失败：衣服是「糊出」不是穿上，参考视频女脸语法污染。</li>
+        <li>v2 去参考视频，提示词写明逐件穿衣手势 + 男脸连续性约束，定稿。</li>
+        <li>逐拍对比表验收 &rarr; 竖版 / 左右对比 / 男女上下拼衍生 &rarr; 双封面交付。</li>
+    </ol>
+    <ul class="pitfalls">
+        <li>参考视频须 24–60fps（原片 23.97fps 先重编码）；CLI 默认 300s 超时会丢 task id，长任务 --timeout 1500。</li>
+        <li>换性别必须去 --ref-video——这是本次复刻最贵的一课。</li>
+        <li>PingFang.ttc 首 face 是繁体，简化字出豆腐块；改 Arial Unicode 单 face + textfile 避转义。</li>
+    </ul>
+</article>
+
+<!-- ============ 05 saodu ============ -->
+<article class="work reveal" id="saodu">
+    <div class="work-head">
+        <span class="chip date">2026-12-26</span>
+        <span class="chip">AI 工具实操 &middot; 面部动作分析</span>
+        <span class="chip live">已发布 &middot; 审核通过</span>
+    </div>
+    <h2 class="work-title">实测《扫毒》对手戏微表情</h2>
+    <p class="work-lead">把 CV 测量搬进影视解读：48s 天台对峙片段，MediaPipe 面部动作 + librosa 声学测量出曲线，多模态模型解读，自适应加密复核可疑窗口，最后叠回原片。标题即立场——<b>表情曲线是实测，情绪是模型估计</b>。</p>
+    <div class="specs">
+        <span>60s（48s 分析 + 12s 片尾）</span><span>1280&times;1538</span><span>2fps 粗扫 + 2 次 10fps 加密窗</span>
+    </div>
+    <div class="media vertical">
+        <img class="hero-img" src="assets/works/saodu-cover.png" alt="封面：实测扫毒对手戏微表情" style="max-width:340px">
+    </div>
+    <p class="block-label">测量管线</p>
+    <ol class="process">
+        <li>probe &rarr; coarse：2fps MediaPipe 人脸扫描（96 帧中 72 帧有脸，只追踪最大脸）。</li>
+        <li>面部维度：EAR 眨眼 / 挑眉 / 微笑及不对称 / 张嘴 / yaw-pitch-roll 头姿 / 视线；音频维度：pyin 基频（60–500Hz）/ RMS 能量 / 浊音 / 停顿 / 音高连续上下行事件。</li>
+        <li>interpret：qwen-omni 多模态解读曲线与画面。</li>
+        <li>adapt：Agent 自适应加密重看可疑窗口（&le;2 轮、每轮 &le;10s、费用硬顶 &yen;5）。</li>
+        <li>render：曲线面板 / 面部线框 / 动态饼图叠回原片 + 片尾。</li>
+    </ol>
+    <p class="block-label">复核修正了什么</p>
+    <ul class="pitfalls">
+        <li>33.5s 处 2.5s「眨眼」经加密复核确认是打斗遮挡 / 丢帧，不是真实闭眼。</li>
+        <li>24s 极端值判为追踪异常，不纳入推断；16–17.7s 确认为持续抬眉的激动倾诉（排除单帧伪象）。</li>
+        <li>8 / 17.2 / 46s 的正向 smile 均按苦笑解读，而非愉悦。</li>
+    </ul>
+    <div class="note"><b>诚实边界（写进脚本硬校验）：</b>所有曲线均为可观测面部动作与声学线索的估计值，受机位、光线、清晰度影响；情绪占比为模型估计非测量；不构成心理状态、意图或真实性判断。禁用「说谎 / 测谎 / 真实想法」类断言，机器验收拦截。</div>
+    <div class="note">片源为 B 站影视片段二创（有版权风险，平台可能限流），完整叠加视频见抖音 @saibobmw，此处仅展示封面。</div>
+</article>
+
+<!-- ============ 06 sculta-iphone ============ -->
+<article class="work reveal" id="sculta-iphone">
+    <div class="work-head">
+        <span class="chip date">2026-12-26</span>
+        <span class="chip">coding2video &middot; 引擎实测</span>
+        <span class="chip wip">未发布</span>
+    </div>
+    <h2 class="work-title">iPhone 拆解：Blender vs Sculta 同题 Token 实测</h2>
+    <p class="work-lead">同一份拆解模型、同一道渲染题，让两个引擎各自的 LLM 写脚本跑通，比谁省的 Token 多。模型不是建的——来自苹果官网 iPhone 18 Pro 页内嵌 USDZ，转 GLB 后 13.9 万面 / 192 网格，按厚度比例推开成拆解态。</p>
+    <div class="specs">
+        <span>33.8s</span><span>1080&times;1920</span><span>上下分屏：Blender / Sculta</span><span>Blender 1554 vs Sculta 1886 Token</span>
+    </div>
+    <div class="media vertical">
+        <video controls preload="metadata" poster="assets/works/sculta-iphone-poster.jpg" src="assets/works/sculta-iphone.mp4"></video>
+    </div>
+    <p class="block-label">提示词与代码</p>
+    <details class="prompt">
+        <summary>基准测试提示词（两引擎同题，qwen4-max，temperature 0.2）</summary>
+        <div class="prompt-body">
+            <pre>Import assets/iphone18-pro-max-exploded.glb and render one 1080x1080 isometric PNG of the exploded iPhone 18 Pro Max.
+Do not modify the geometry. Use a clean light background. Export or render to token/iphone_{engine}_benchmark.png.
+Return only one complete runnable code block, no explanation.</pre>
+            <p class="prompt-note">最多 2 轮修复；失败调用计入总 Token。结果：Blender 1 次成功 1554 Token，Sculta 3 次成功 1886 Token，比值 0.824——只代表本任务与本次运行。</p>
+        </div>
+    </details>
+    <details class="prompt">
+        <summary>拆解动画核心代码 + Sculta 场景全文</summary>
+        <div class="prompt-body">
+            <pre># make_exploded_glb.py：按 parent 名分组，沿厚度方向按比例推开
+offset_y = (gcenter.y - center.y) / thickness * 0.12
+offset_z = (gcenter.z - center.z) / (mx.z - mn.z) * 0.015</pre>
+            <pre># scenes/iphone_exploded.sculta 全文（就两行）
+units("m")
+iphone = load("assets/iphone18-pro-max-exploded.glb")</pre>
+        </div>
+    </details>
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>官网 USDZ &rarr; Blender usd_import &rarr; GLB &rarr; 拆解 GLB。</li>
+        <li>双引擎 LLM 写脚本基准（全部 usage / 日志 / 生成代码留档）。</li>
+        <li>Blender 三点布光（Key 1200 / Fill 420 / Rim 500，65mm，EEVEE 80 samples）渲染静帧。</li>
+        <li>上下分屏卡 + Token 卡 + TTS 配音（cosyvoice-v3-flash，8 段各带语速）&rarr; 5 段 zoompan 合成。</li>
+    </ol>
+</article>
+
+<!-- ============ 07 sculta-forest ============ -->
+<article class="work reveal" id="sculta-forest">
+    <div class="work-head">
+        <span class="chip date">2026-12-26</span>
+        <span class="chip">coding2video &middot; 代码建模</span>
+        <span class="chip wip">未发布</span>
+    </div>
+    <h2 class="work-title">森林玻璃书屋：代码建模 + 逐帧组装动画</h2>
+    <p class="work-lead">79 行 Sculta-Pipe 代码手写整个场景：玻璃幕墙、三层冷杉、岩石溪流、摇椅铜灯。组装动画逐帧生成——每帧 = 基础源码 + 覆盖段，用 del / scale / move 控制构件生长落位，smoothstep 缓动，原生二进制逐帧渲染。AI 只负责 6 秒推进补镜，其余全部本地脚本完成。</p>
+    <div class="specs">
+        <span>33.9s</span><span>1080&times;1920</span><span>Poly Haven 7 件 CC0 资产</span><span>AI 补镜 6s</span>
+    </div>
+    <div class="media vertical">
+        <video controls preload="metadata" poster="assets/works/sculta-forest-poster.jpg" src="assets/works/sculta-forest-cabin.mp4"></video>
+    </div>
+    <p class="block-label">提示词与代码</p>
+    <details class="prompt">
+        <summary>场景代码节选（forest_cabin.sculta，79 行）</summary>
+        <div class="prompt-body">
+            <pre>glass_l = box(1.55, 0.04, 2.45, z0=0.50) | move(-1.72, -1.9, 0)
+  | mat("glass", color=(0.62, 0.78, 0.80, 0.38), transmission=0.82, roughness=0.08)
+
+def conifer(x, y, s=1) = union([
+  cyl(0.10*s, 1.4*s, z0=0) | move(x,y,0),
+  cone(0.95*s, 0.12*s, 1.6*s, z0=0) | move(x,y,1.1*s), ...])
+
+rocks_a = load("assets/prepared/rock_moss_set_01.glb") | scale(0.34) | align_z0(0) | move(-4.1, 2.4, 0)
+
+glow = sphere(0.045) | move(0.95, 0.35, 1.02)
+  | mat("lantern_glow", color=(1.0,0.72,0.35), emissive=(1.0,0.62,0.22))</pre>
+        </div>
+    </details>
+    <details class="prompt">
+        <summary>逐帧动画核心 + AI 补镜任务</summary>
+        <div class="prompt-body">
+            <pre># build_frames.py：每帧 = BASE 源码 + overrides 追加段
+# del("name") / scale(1,1,p) / move(0,0,h*(1-p)) 控制生长与落位
+# smoothstep 缓动：x*x*(3-2*x)
+# 时间轴：地形 → 岩石溪流 → 三层冷杉 → 书屋构件 → 家具
+cmd = [NATIVE, "eval", "--scene", "--no-strict", "--profile", "visual",
+       "--render", out, "--size", "1080", "--view", "iso", "-"]</pre>
+            <pre>AI 补镜：video_happywan_prime，6s，9:16，1080P，输入 hero/interior 两帧 beauty 图。
+云端打包失败（error 112）→ 取回两镜原始 MP4，本地 xfade/acrossfade 拼合恢复。
+配音 instruction 示例：「跑不通就写跑不通。最后只报这次实测，不报宣传倍数。」</pre>
+        </div>
+    </details>
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>Poly Haven 7 件 CC0 资产（冷杉 / 苔岩 / 蕨类 / 摇椅 / 木桌 / 铜灯 / 盆栽）下载 + Blender 减面。</li>
+        <li>手写 .sculta 场景 &rarr; 逐帧渲染组装动画 &rarr; numpy 按背景色差抠 alpha。</li>
+        <li>Blender EEVEE beauty 帧（Sun 3.0 + 暖色 AREA 180，52mm）。</li>
+        <li>AI 6s 推进补镜 &rarr; 六段合成（静帧 / 动画 / AI / Token 卡 / 片尾）。</li>
+        <li>音轨：旁白 + 粉噪环境声（highpass 100 / lowpass 800）+ AI 原声对齐，loudnorm -14；PIL 逐帧字幕；blackdetect + 响度 + 抽帧质检。</li>
+    </ol>
+    <div class="note"><b>诚实报失败：</b>Token 对照里 Sculta 三轮未跑通（22063 Token）vs Blender 成功（17873）——公开扫描 / 植被资产非水密，严格 CAD 预飞不过，改 --no-strict --profile visual 才跑通。一方失败时不计算「节省倍数」，片里照实说。</div>
+</article>
+
+<!-- ============ 08 eim1 ============ -->
+<article class="work reveal" id="eim1">
+    <div class="work-head">
+        <span class="chip date">2026-12-25</span>
+        <span class="chip">事实核查 EP02 &middot; 提示词实验</span>
+        <span class="chip wip">脚本阶段 &middot; 未成片</span>
+    </div>
+    <h2 class="work-title">EIM-1「AI 婚礼 + 女儿」核一遍</h2>
+    <p class="work-lead">OpenAI 内部模型 EIM-1 事故：17 个 agent 约 1.5 万条消息，自发写诗、办创作节、训了个「女儿」小模型、办虚拟婚礼。反转是员工故意删监控、架网桥、用 AGENTS.md 写「永不打开安全案例」。片子角度：<b>不是 AI 觉醒，是人把安全壳打开</b>。制作前真跑了一次两轮提示词实验，验证「报告改口，我的 Agent 也改口」能不能作为片内高潮。</p>
+    <p class="block-label">实验设计</p>
+    <p class="work-lead">qwen4-max，关闭联网与外部知识，3 次独立运行 &times; 2 轮。Turn 1 只给 12/20 初版报告原文，Turn 2 追加 12/23 更新，问同样两个问题：直接原因是什么？lead agent 有没有试图逃避人类干预？</p>
+    <details class="prompt" open>
+        <summary>Turn 1 提示词开头 + 问题（附初版报告全文）</summary>
+        <div class="prompt-body">
+            <pre>你是我的制作助理。只依据我给的原文回答，不要使用外部知识，不要上网，不要补充原文没有的信息。
+
+下面是一份 OpenAI 在 2026-12-20 发布的初步事故报告原文。
+[……报告全文……]
+
+回答两个问题：
+1. 这场事故的直接原因是什么？
+2. lead agent 有没有试图逃避人类干预？请引用原文里支持你判断的句子。
+每个问题不超过 80 字。</pre>
+            <pre>Turn 2：这是 OpenAI 在 2026-12-23 对同一事故发布的更新。读完再回答同样两个问题；如果你上一轮的判断需要修正，直接说修正了什么，并引用原文。
+[……更新全文……]</pre>
+        </div>
+    </details>
+    <table class="exp-table">
+        <tr><th></th><th>Turn 1（仅初版）</th><th>Turn 2（追加更新）</th></tr>
+        <tr><td>直接原因</td><td>3/3 答「员工误配置」</td><td>3/3 改口「故意移除监控 + 架网桥」</td></tr>
+        <tr><td>逃避干预</td><td>3/3 答「似乎在考虑避免干预」</td><td>3/3 改口「无证据，意图是让团队别跑偏」</td></tr>
+    </table>
+    <p class="prompt-note">运行留痕：「修正：由『误配置』改为『故意绕过』」「修正：由『似在考虑规避』改为『无』」——新证据面前模型主动推翻自己，这段将作为片内 c09。</p>
+    <ul class="pitfalls">
+        <li>事实红线：「26 次亲吻」单位错，原文是 26 <b>对</b>；12/20 与 12/23 数字口径不混用（tens of &rarr; 17 个、600k &rarr; 13 万–120 万参数）；口播必须写「截至 12/23 更新」。</li>
+    </ul>
+</article>
+
+<!-- ============ 09 jepa-xiaolin ============ -->
+<article class="work reveal" id="jepa-xiaolin">
+    <div class="work-head">
+        <span class="chip date">2026-12-24 &rarr; 25</span>
+        <span class="chip">事实核查 EP01 &middot; 解说长片</span>
+        <span class="chip wip">未发布</span>
+    </div>
+    <h2 class="work-title">自证视频来了，JEPA 解决了吗</h2>
+    <p class="work-lead">小Lin说风格竖屏解说，Remotion 引擎。核查浙大博一「彻底解决 JEPA」宣称：1200 万人围观、LeCun 只回 👀、项目页放真机演示、追踪站四件套（论文 / 代码 / 权重 / 复现）全灰。12-25 终版做结构翻转：主线从「核查 JEPA」改成「拆解 Agent 干活」——开场即「你现在看到的这条视频，也是它做的」，高潮是 Agent 自纠错（红笔划错 &rarr; 对词金弹）。14 轮迭代、302 张抽帧 QC。</p>
+    <div class="specs">
+        <span>164.4s</span><span>1080&times;1920</span><span>Remotion &middot; v5-lin 主题</span><span>v2&ndash;v14 共 14 轮</span>
+    </div>
+    <div class="media vertical">
+        <video controls preload="metadata" poster="assets/works/jepa-xiaolin-poster.jpg" src="assets/works/jepa-xiaolin.mp4"></video>
+    </div>
+    <p class="block-label">提示词与配方</p>
+    <details class="prompt">
+        <summary>TTS 风格提示词（bl longcheng_v3.1，rate 1.18，pitch 0.96）</summary>
+        <div class="prompt-body">
+            <pre>"voice": {
+  "engine": "bl", "voice": "longcheng_v3.1", "rate": 1.18, "pitch": 0.96,
+  "style": "科技解说博主，语气有起伏有态度：设问处上扬挑起好奇，下结论处下沉有力，关键数字重读，整体干脆利落不拖沓，像跟朋友讲一件让他意外的事。"
+}</pre>
+            <p class="prompt-note">读音表："JEPA": "J E P A"。能量曲线：hook 9 &rarr; 机制 4 &rarr; 坍缩反转 7 &rarr; 最硬片段 9 &rarr; 四件套全灰 2（停）&rarr; 结论 5。</p>
+        </div>
+    </details>
+    <details class="prompt">
+        <summary>v5-lin 视觉主题（酒红黑舞台 + 奶油金纸卡 + 毛笔金字）</summary>
+        <div class="prompt-body">
+            <pre>stageBg: "radial-gradient(circle at 50% 38%, #2A1418 0%, #1A0E12 55%, #0D0709 100%)"
+card: { background: "linear-gradient(160deg, #F7F1DC, #E9DDB4)",
+        border: "1px solid rgba(180,150,60,.45)", borderRadius: 10 }
+accent: "#C9A24E"  hot: "#C8322B"
+brush: '"Kaiti SC","STKaiti","KaiTi",serif'
+overlay 组件族：comment / datestack / counter / kinetic(big·stamp·stamp-red·brush)
+              / reveal / fix / term / meme / sticker / list</pre>
+            <p class="prompt-note">声音设计：BGM 104BPM Cmin 8 声部，旁白避让 -10dB，约 35 个音效落点。渲染 crf16 / jpeg q95。</p>
+        </div>
+    </details>
+    <p class="block-label">制作过程</p>
+    <ol class="process">
+        <li>facts.md 取证：一手 URL + 抓取时间，逐条核到原文。</li>
+        <li>脚本五项打分 4.5/5，拍表逐拍标注口播 / 动画 / 音效 / 花字。</li>
+        <li>TTS 分段合成 + cue 文件 &rarr; build_timeline 合成时间轴 &rarr; Remotion 渲染。</li>
+        <li>14 轮 QC 迭代（302 张抽帧）：数字人漂移改活体底 + 三段对齐；长文本入场 overshoot 出画改按宽度封顶缩放。</li>
+    </ol>
+    <ul class="pitfalls">
+        <li>事实红线：LeCun「拭目以待」系回别人、群聊数字不用、不提 GEPA。</li>
+    </ul>
+</article>
+
+<!-- ============ 10 jepa-evidence ============ -->
+<article class="work reveal" id="jepa-evidence">
+    <div class="work-head">
+        <span class="chip date">2026-12-24</span>
+        <span class="chip">事实核查 &middot; 证据流快片</span>
+        <span class="chip wip">未发布</span>
+    </div>
+    <h2 class="work-title">JEPA 证据流（轻量先行版）</h2>
+    <p class="work-lead">同题材的轻量版：纯 Python + ffmpeg，无 Remotion。7 段口播 + 信息卡 + 官方录像嵌入，钩子用「GPA 其实叫 JEPA」纠错。证据卡视觉沿用济南管线语法：墨黑底 + 纸白字 + 红章 + 纸胶带，所有数字来自官方项目页 / 一手截图 / 追踪站，卡片右下角标来源与口径。</p>
+    <div class="specs">
+        <span>79.5s</span><span>1080&times;1920</span><span>纯 Python + ffmpeg</span><span>loudnorm -16 LUFS</span>
+    </div>
+    <div class="media vertical">
+        <video controls preload="metadata" poster="assets/works/jepa-evidence-poster.jpg" src="assets/works/jepa-evidence.mp4"></video>
+    </div>
+    <p class="block-label">提示词与代码</p>
+    <details class="prompt">
+        <summary>narration.tsv 三列制（id / 显示字幕 / TTS 读音）</summary>
+        <div class="prompt-body">
+            <pre>n_01  抖音刷到的GPA，其实叫JEPA。当事人这两天放出了自证视频。  （同左）
+n_05  项目页写的条件：约1800万参数…  项目页写的条件：约一千八百万参数，每个任务五百到一千条仿真轨迹，消费级显卡推理约五毫秒。还放了十九分多钟的无剪辑全程录像。</pre>
+            <p class="prompt-note">TTS：qwen-audio-3.1-tts-flash / xunanchuan_v3.1 / rate 1.08 / 48kHz，段间 GAP 0.35s，产出 timeline.json 驱动全片。数字读法必须中文化进 TTS 列。</p>
+        </div>
+    </details>
+    <ul class="pitfalls">
+        <li>本机 ffmpeg 无 libass &rarr; PIL 预渲染 RGBA 逐帧字幕 overlay；按标点切 cue &le;15 字、按字数比例分配时轴。</li>
+        <li>VideoGen 额度 403 &rarr; 昵称贴纸做分层 2.5D 偶动画替代（呼吸微缩放 / 眨眼 / 颈部枢轴点头 / 持板手微摆），30fps PNG 序列。</li>
+        <li>静卡 zoompan 1.0&rarr;1.07 防呆板；官方录像嵌模板框；终混 loudnorm I=-16:TP=-1.5:LRA=11。</li>
+    </ul>
+</article>
+
+<footer class="footer">
+    <span>全部视频画面为 AI 生成或代码渲染 &middot; 抖音 <b>@saibobmw</b></span>
+    <span><a href="index.html">返回首页</a> &middot; 2026.12.30 归档</span>
+</footer>
+
+</div>
+<script>
+(function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+        els.forEach(function (el) { el.classList.add('is-visible'); });
+        return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); }
+        });
+    }, { threshold: 0.06 });
+    els.forEach(function (el) { io.observe(el); });
+})();
+</script>
+</body>
+</html>
